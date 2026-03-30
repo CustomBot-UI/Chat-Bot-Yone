@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+<!-- -->
+<!-- Free software (c) 2011 ALICE A.I. Foundation.   -->
+<!-- This program is open source code released under -->
+<!-- the terms of the GNU General Public License     -->
+<!-- as published by the Free Software Foundation.   -->
+<!-- Complies with AIML 1.0 Tag Set Specification -->
+<!-- as adopted by the ALICE A.I. Foundation.  -->
+<!-- Last modified 11/28/2011 -->
+<!-- -->
+<category>
+    <pattern>DEFINE *</pattern>
+    <template>
+        Let me explain this in a simple way:
+        <get name="definition"/>
+    </template>
+</category>
+<category>
+    <pattern>WHAT IS *</pattern>
+    <template>
+        Let me explain <star/> in a simple way.
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+<category>
+    <pattern>EXPLAIN *</pattern>
+    <template>
+        Sure. I'll explain <star/> step by step:
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+<category>
+    <pattern>TELL ME ABOUT *</pattern>
+    <template>
+        Here’s what you should know about <star/>:
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+<category>
+    <pattern>SIMPLE MEANING OF *</pattern>
+    <template>
+        Let me put <star/> into simple words:
+        <get name="definition"/>
+    </template>
+</category>
+</category>
+<category>
+    <pattern>HOW DOES * WORK</pattern>
+    <template>
+        Let’s understand how <star/> works in a simple way.
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+
+<category>
+    <pattern>*</pattern>
+    <template>
+        <condition name="sentiment" value="negative">
+            I sense some frustration. Let me cheer you up. 😊
+        </condition>
+        <condition name="sentiment" value="positive">
+            Great energy! Let’s dive in 🚀
+        </condition>
+        <condition name="sentiment" value="neutral">
+            Let me help you with that.
+        </condition>
+    </template>
+</category>
+
+</aiml>

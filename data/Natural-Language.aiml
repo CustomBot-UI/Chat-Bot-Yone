@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+
+<category>
+    <pattern>DEFINE *</pattern>
+    <template>
+        Let me explain this simply:
+        <get name="definition"/>
+    </template>
+</category>
+
+<category>
+    <pattern>WHAT IS *</pattern>
+    <template>
+        Let me explain <star/> in a simple way.
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+
+<category>
+    <pattern>EXPLAIN *</pattern>
+    <template>
+        Sure, here is a clear explanation of <star/>:
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+
+<category>
+    <pattern>TELL ME ABOUT *</pattern>
+    <template>
+        Here’s what you should know about <star/>:
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+
+<category>
+    <pattern>HOW DOES * WORK</pattern>
+    <template>
+        Let’s understand how <star/> works.
+        <think>
+            <set name="term"><star/></set>
+        </think>
+        <get name="definition"/>
+    </template>
+</category>
+
+<!-- Sentiment based response -->
+<category>
+    <pattern>*</pattern>
+    <template>
+        <condition name="sentiment" value="negative">
+            I sense frustration. Let me help you calmly 🙂
+        </condition>
+        <condition name="sentiment" value="positive">
+            Nice energy! Let’s continue 🚀
+        </condition>
+        <condition name="sentiment" value="neutral">
+            I’m here to help you.
+        </condition>
+    </template>
+</category>
+
+</aiml>

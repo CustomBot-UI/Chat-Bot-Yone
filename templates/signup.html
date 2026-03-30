@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Steam Chat</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+            font-family: "Source Sans Pro", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        /* Flash Messages */
+        .flash-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .flash-message {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success {
+            background: rgba(92, 184, 92, 0.15);
+            color: #5cb85c;
+            border-color: #5cb85c;
+        }
+
+        .error {
+            background: rgba(217, 83, 79, 0.15);
+            color: #d9534f;
+            border-color: #d9534f;
+        }
+
+        /* Auth Container */
+        .auth-container {
+            background: linear-gradient(145deg, #2a475e 0%, #1e3a4d 100%);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #3d5a72;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header i {
+            color: #66c0f4;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .auth-header h2 {
+            color: #ffffff;
+            font-size: 2em;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .auth-header p {
+            color: #8f98a0;
+            font-size: 0.95em;
+        }
+
+        /* Input Groups */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #c6d4df;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #66c0f4;
+            font-size: 1.1em;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: #1a2634;
+            border: 2px solid #2a3a47;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: "Source Sans Pro", Arial, sans-serif;
+        }
+
+        .input-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+        }
+
+        .input-group select:invalid {
+            color: #5a6872;
+        }
+
+        .input-group select option {
+            background: #1a2634;
+            color: #fff;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #66c0f4;
+            background: #1e2d3d;
+            box-shadow: 0 0 0 3px rgba(102, 192, 244, 0.1);
+        }
+
+        .input-group input::placeholder {
+            color: #5a6872;
+        }
+
+        /* Row for Name Fields */
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .input-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        /* Button */
+        .btn-register {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #47bfff 0%, #1a44c2 100%);
+            border: none;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(71, 191, 255, 0.3);
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(135deg, #51c4ff 0%, #2154d1 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(71, 191, 255, 0.4);
+        }
+
+        .btn-register:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #2a3a47;
+        }
+
+        .auth-footer span {
+            color: #8f98a0;
+            font-size: 0.9em;
+        }
+
+        .auth-footer a {
+            color: #66c0f4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .auth-footer a:hover {
+            color: #8cd5ff;
+            text-decoration: underline;
+        }
+
+        /* Password Strength Indicator */
+        .password-strength {
+            height: 4px;
+            margin-top: 5px;
+            border-radius: 2px;
+            background: #1a2634;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+        }
+
+        .strength-weak { width: 33%; background: #d9534f; }
+        .strength-medium { width: 66%; background: #f0ad4e; }
+        .strength-strong { width: 100%; background: #5cb85c; }
+
+        /* Custom dropdown arrow */
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #66c0f4;
+            pointer-events: none;
+        }
+
+        @media (max-width: 500px) {
+            .auth-container {
+                padding: 30px 25px;
+            }
+
+            .auth-header h2 {
+                font-size: 1.6em;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Flash Messages -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message | safe }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Registration Form -->
+    <div class="auth-container">
+        <div class="auth-header">
+            <i class="fa fa-user-circle fa-4x"></i>
+            <h2>Join Our Community</h2>
+            <p>Create your account to start chatting</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('register_page') }}" id="registerForm">
+            <!-- Name Fields in Row -->
+            <div class="row">
+                <div class="input-group">
+                    <label for="reg-firstname">First Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-user"></i>
+                        <input type="text" id="reg-firstname" name="first_name" required 
+                               placeholder="Enter first name">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-lastname">Last Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-user"></i>
+                        <input type="text" id="reg-lastname" name="last_name" required 
+                               placeholder="Enter last name">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fa fa-user-tag"></i>
+                    <input type="text" id="reg-username" name="username" required 
+                           placeholder="Choose a unique username" minlength="3">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-email">Email Address</label>
+                <div class="input-wrapper">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" id="reg-email" name="email" required 
+                           placeholder="you@example.com">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="reg-gender">Gender</label>
+                    <div class="input-wrapper select-wrapper">
+                        <i class="fa fa-venus-mars"></i>
+                        <select id="reg-gender" name="gender" required>
+                            <option value="" disabled selected>Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer_not_to_say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-dob">Date of Birth</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-birthday-cake"></i>
+                        <input type="date" id="reg-dob" name="date_of_birth" required 
+                               max="{{ max_date }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" id="reg-password" name="password" required 
+                           placeholder="Minimum 6 characters" minlength="6">
+                </div>
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="strengthBar"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-register">
+                <i class="fa fa-rocket"></i> Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <span>Already have an account? <a href="{{ url_for('home') }}">Sign in here</a></span>
+        </div>
+    </div>
+
+    <script>
+        // Set max date for date of birth (minimum age 13 years)
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+        document.getElementById('reg-dob').max = maxDate.toISOString().split('T')[0];
+        
+        // Password strength indicator
+        document.getElementById('reg-password').addEventListener('input', function(e) {
+            const password = e.target.value;
+            const strengthBar = document.getElementById('strengthBar');
+            
+            // Remove all classes
+            strengthBar.className = 'password-strength-bar';
+            
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+            } else if (password.length < 6) {
+                strengthBar.classList.add('strength-weak');
+            } else if (password.length < 10) {
+                strengthBar.classList.add('strength-medium');
+            } else {
+                strengthBar.classList.add('strength-strong');
+            }
+        });
+
+        // Auto-hide flash messages
+        setTimeout(function() {
+            document.querySelectorAll('.flash-message').forEach(function(msg) {
+                msg.style.transition = 'opacity 0.5s';
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 5000);
+
+        // Form validation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('reg-password').value;
+            const dob = document.getElementById('reg-dob').value;
+            
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('Password must be at least 6 characters long!');
+                return false;
+            }
+            
+            if (dob) {
+                const birthDate = new Date(dob);
+                const age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                
+                if (age < 13) {
+                    e.preventDefault();
+                    alert('You must be at least 13 years old to register!');
+                    return false;
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

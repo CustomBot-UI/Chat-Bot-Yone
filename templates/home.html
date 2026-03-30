@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chat Bot - Premium Experience</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Animated Background */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        animation: backgroundMove 20s linear infinite;
+      }
+
+      @keyframes backgroundMove {
+        0% {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+    
+      /* Floating Particles */
+      .particle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        animation: float 15s infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(100px);
+          opacity: 0;
+        }
+      }
+
+      .particle:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        left: 20%;
+        animation-delay: 2s;
+      }
+      .particle:nth-child(3) {
+        left: 30%;
+        animation-delay: 4s;
+      }
+      .particle:nth-child(4) {
+        left: 40%;
+        animation-delay: 1s;
+      }
+      .particle:nth-child(5) {
+        left: 50%;
+        animation-delay: 3s;
+      }
+      .particle:nth-child(6) {
+        left: 60%;
+        animation-delay: 5s;
+      }
+      .particle:nth-child(7) {
+        left: 70%;
+        animation-delay: 2.5s;
+      }
+      .particle:nth-child(8) {
+        left: 80%;
+        animation-delay: 4.5s;
+      }
+
+      /* Flash Messages */
+      .flash-container {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2000;
+        width: 90%;
+        max-width: 500px;
+      }
+
+      .flash-message {
+        padding: 18px 24px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+        animation: slideDown 0.5s ease-out;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .success {
+        background: rgba(76, 175, 80, 0.95);
+        color: white;
+        border-left: 5px solid #2e7d32;
+      }
+
+      .error {
+        background: rgba(244, 67, 54, 0.95);
+        color: white;
+        border-left: 5px solid #c62828;
+      }
+
+      /* Auth Overlay */
+      #auth-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        z-index: 1500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      #auth-container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 40px 35px;
+        border-radius: 24px;
+        width: 480px;
+        max-width: 90vw;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.6s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo-container {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .logo-container img {
+        width: 90px;
+        height: 90px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        animation: logoFloat 3s ease-in-out infinite;
+      }
+
+      @keyframes logoFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      #auth-container h2 {
+        color: #667eea;
+        margin: 15px 0 10px;
+        font-size: 1.8em;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      #auth-container p.subtitle {
+        color: #666;
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 0.9em;
+      }
+
+      /* Row for multiple fields */
+      .auth-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .auth-row .input-wrapper {
+        flex: 1;
+        margin-bottom: 0;
+      }
+
+      .input-wrapper {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .input-wrapper i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #667eea;
+        font-size: 1.1em;
+      }
+
+      /* Custom select styling */
+      .select-wrapper {
+        position: relative;
+      }
+
+      .select-wrapper::after {
+        content: "\f078";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #667eea;
+        pointer-events: none;
+      }
+
+      #auth-container input,
+      #auth-container select {
+        width: 100%;
+        padding: 16px 16px 16px 50px;
+        background: #f7f7f7;
+        border: 2px solid transparent;
+        color: #333;
+        border-radius: 12px;
+        font-size: 1em;
+        transition: all 0.3s;
+        font-family: "Poppins", sans-serif;
+      }
+
+      #auth-container select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        cursor: pointer;
+      }
+
+      #auth-container select:invalid {
+        color: #999;
+      }
+
+      #auth-container select option {
+        color: #333;
+        background: white;
+      }
+
+      #auth-container input:focus,
+      #auth-container select:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      }
+
+      /* Date input styling */
+      input[type="date"] {
+        color: #333;
+      }
+
+      input[type="date"]:invalid {
+        color: #999;
+      }
+
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        background: transparent;
+        bottom: 0;
+        color: transparent;
+        cursor: pointer;
+        height: auto;
+        left: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: auto;
+      }
+
+      /* Button styles */
+      #auth-container button {
+        width: 100%;
+        padding: 16px;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 12px;
+        font-size: 1.05em;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: "Poppins", sans-serif;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #auth-container button::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+
+      #auth-container button:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      #login-form button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      #login-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+      }
+
+      #signup-form button {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+      }
+
+      #signup-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(245, 87, 108, 0.5);
+      }
+
+      .auth-links {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.95em;
+      }
+
+      .auth-links a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .auth-links a:hover {
+        color: #764ba2;
+      }
+
+      /* Password strength indicator */
+      .password-strength {
+        height: 4px;
+        margin-top: 5px;
+        border-radius: 2px;
+        background: #f7f7f7;
+        overflow: hidden;
+      }
+
+      .password-strength-bar {
+        height: 100%;
+        width: 0%;
+        transition: all 0.3s;
+      }
+
+      .strength-weak {
+        width: 33%;
+        background: #f5576c;
+      }
+      .strength-medium {
+        width: 66%;
+        background: #f0ad4e;
+      }
+      .strength-strong {
+        width: 100%;
+        background: #5cb85c;
+      }
+
+      /* Scrollbar for auth container */
+      #auth-container::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      #auth-container::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 3px;
+      }
+
+      #auth-container::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 3px;
+      }
+
+      /* Main Chat Frame */
+      #frame {
+        width: 95%;
+        max-width: 1400px;
+        height: 90vh;
+        max-height: 850px;
+        background: rgba(255, 255, 255, 0.98);
+        display: flex;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 10;
+        animation: scaleIn 0.6s ease-out;
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Sidebar */
+      #sidepanel {
+        min-width: 340px;
+        max-width: 380px;
+        width: 30%;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      #sidepanel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+        opacity: 0.1;
+      }
+
+      #profile {
+        padding: 30px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        z-index: 1;
+      }
+
+      #profile .wrap {
+        display: flex;
+        align-items: center;
+        animation: slideRight 0.8s ease-out;
+      }
+
+      @keyframes slideRight {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      #profile img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 4px solid white;
+        object-fit: cover;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      #profile .info {
+        margin-left: 18px;
+        flex-grow: 1;
+      }
+
+      #profile .username {
+        font-size: 1.4em;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 6px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      #profile .status {
+        font-size: 0.9em;
+        color: rgba(255, 255, 255, 0.9);
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+      }
+
+      #profile .status-dot {
+        width: 10px;
+        height: 10px;
+        background: #4caf50;
+        border-radius: 50%;
+        margin-right: 8px;
+        box-shadow: 0 0 10px #4caf50;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(0.9);
+        }
+      }
+
+      #search {
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      #search input {
+        width: 100%;
+        padding: 14px 18px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        border-radius: 12px;
+        font-size: 0.95em;
+        transition: all 0.3s;
+      }
+
+      #search input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      #search input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+      }
+
+      #contacts {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 10px 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      #contacts ul {
+        list-style: none;
+      }
+
+      #contacts li.contact {
+        padding: 18px 24px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border-left: 4px solid transparent;
+        animation: slideRight 1s ease-out;
+      }
+
+      #contacts li.contact:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-left-color: white;
+      }
+
+      #contacts li.contact.active {
+        background: rgba(255, 255, 255, 0.2);
+        border-left-color: white;
+      }
+
+      #contacts .wrap {
+        display: flex;
+        align-items: center;
+      }
+
+      #contacts img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        margin-right: 14px;
+        border: 3px solid rgba(255, 255, 255, 0.5);
+      }
+
+      #contacts .meta .name {
+        font-weight: 600;
+        color: white;
+        margin-bottom: 4px;
+        font-size: 1.05em;
+      }
+
+      #contacts .meta .preview {
+        font-size: 0.85em;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      #bottom-bar {
+        display: flex;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        z-index: 1;
+      }
+
+      #bottom-bar button,
+      #bottom-bar a {
+        flex: 1;
+        padding: 18px;
+        background: transparent;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95em;
+        font-weight: 500;
+      }
+
+      #bottom-bar button:hover,
+      #bottom-bar a:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      #bottom-bar button:first-child {
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Content Area */
+      .content {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        background: #f8f9fa;
+      }
+
+      .contact-profile {
+        height: 85px;
+        background: white;
+        border-bottom: 1px solid #e0e0e0;
+        padding: 0 30px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .contact-profile img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        margin-right: 18px;
+        border: 3px solid #667eea;
+      }
+
+      .contact-profile .contact-info .name {
+        font-size: 1.3em;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 4px;
+      }
+
+      .contact-profile .contact-info .role {
+        font-size: 0.9em;
+        color: #666;
+      }
+
+      /* Messages */
+      .messages {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 30px;
+        background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+      }
+
+      .messages ul {
+        list-style: none;
+      }
+
+      .messages li {
+        margin-bottom: 24px;
+        display: flex;
+        align-items: flex-start;
+        animation: messageSlide 0.4s ease-out;
+      }
+
+      @keyframes messageSlide {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .messages li img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        margin-right: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .messages li.sent {
+        justify-content: flex-start;
+      }
+
+      .messages li.replies {
+        justify-content: flex-end;
+      }
+
+      .messages li.replies img {
+        order: 2;
+        margin-left: 14px;
+        margin-right: 0;
+      }
+
+      .messages li p {
+        max-width: 60%;
+        padding: 16px 22px;
+        border-radius: 20px;
+        line-height: 1.6;
+        font-size: 0.95em;
+        word-wrap: break-word;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .messages li.sent p {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-bottom-left-radius: 5px;
+      }
+
+      .messages li.replies p {
+        background: white;
+        color: #333;
+        border-bottom-right-radius: 5px;
+        border: 1px solid #e0e0e0;
+      }
+
+      /* Message Input */
+      .message-input {
+        background: white;
+        border-top: 1px solid #e0e0e0;
+        padding: 25px 30px;
+      }
+
+      .message-input .wrap {
+        display: flex;
+        align-items: center;
+        background: #f8f9fa;
+        border-radius: 30px;
+        padding: 10px 20px;
+        border: 2px solid transparent;
+        transition: all 0.3s;
+      }
+
+      .message-input .wrap:focus-within {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      }
+
+      .message-input input {
+        flex-grow: 1;
+        border: none;
+        background: transparent;
+        color: #333;
+        font-size: 1em;
+        padding: 10px 15px;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .message-input input:focus {
+        outline: none;
+      }
+
+      .message-input input::placeholder {
+        color: #999;
+      }
+
+      .message-input button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .message-input button:hover {
+        transform: scale(1.1) rotate(15deg);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #764ba2;
+      }
+
+      /* Typing Indicator */
+      .typing-indicator {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 16px 22px;
+        background: white;
+        border-radius: 20px;
+        border-bottom-right-radius: 5px;
+        max-width: 80px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .typing-indicator span {
+        width: 8px;
+        height: 8px;
+        background: #667eea;
+        border-radius: 50%;
+        animation: typingBounce 1.4s infinite;
+      }
+
+      .typing-indicator span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .typing-indicator span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+        }
+        30% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @media screen and (max-width: 768px) {
+        #sidepanel {
+          min-width: 80px;
+          max-width: 80px;
+        }
+
+        #profile .info,
+        #search,
+        #contacts .meta,
+        #bottom-bar span {
+          display: none;
+        }
+
+        .auth-row {
+          flex-direction: column;
+          gap: 0;
+        }
+      }
+      .mic-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        margin-right: 10px;
+      }
+
+      .mic-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+      }
+
+      .mic-button.recording {
+        background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        animation: pulse 1.5s infinite;
+      }
+        .face-capture-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.face-capture-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+}
+
+#faceCaptureModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+}
+
+#faceCaptureModal.active {
+    display: flex;
+}
+
+#faceCaptureModal .modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+}
+
+#faceVideo {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    background: #000;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1em;
+    transition: all 0.3s;
+}
+
+#captureBtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#cancelBtn {
+    background: #f0f0f0;
+    color: #333;
+}
+
+#captureBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+#cancelBtn:hover {
+    background: #e0e0e0;
+}
+    </style>
+  </head>
+  <body>
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- Flash Messages -->
+    <div class="flash-container">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="flash-message {{ category }}">
+        <i
+          class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"
+        ></i>
+        {{ message | safe }}
+      </div>
+      {% endfor %} {% endif %} {% endwith %}
+    </div>
+
+    <!-- Auth Overlay -->
+    <div id="auth-overlay" style="display: none">
+      <div id="auth-container">
+        <!-- Login Form -->
+        <div id="login-form">
+          <div class="logo-container">
+            <img
+              src="{{ url_for('static', filename='download.png') }}"
+              alt="Logo"
+            />
+          </div>
+          <h2>Welcome Back!</h2>
+          <p class="subtitle">Sign in to continue your journey</p>
+          <form method="POST" action="{{ url_for('home') }}">
+            <div class="input-wrapper">
+              <i class="fas fa-user"></i>
+              <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+                autofocus
+              />
+            </div>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <div style="text-align: center; margin: 15px 0; position: relative;">
+                <span style="background: rgba(255,255,255,0.1); padding: 0 15px; color: #999; font-size: 0.9em;">or</span>
+            </div>
+            <button type="button" id="faceLoginBtn" class="face-capture-btn" onclick="startFaceLogin()">
+                <i class="fas fa-face-smile"></i> Login with Face
+            </button>
+            <button type="submit">
+              <span>Sign In</span>
+            </button>
+          </form>
+          <div class="auth-links">
+            Don't have an account?
+            <a href="#" onclick="toggleAuth('signup')">Create one now</a>
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" style="display: none">
+          <div class="logo-container">
+            <img
+              src="{{ url_for('static', filename='download.png') }}"
+              alt="Logo"
+            />
+          </div>
+          <h2>Join Us Today!</h2>
+          <p class="subtitle">Create your account in seconds</p>
+          <form
+            method="POST"
+            action="{{ url_for('register_page') }}"
+            id="signupForm"
+          >
+            <!-- Name Row -->
+            <div class="auth-row">
+              <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input
+                  type="text"
+                  name="first_name"
+                  placeholder="First Name"
+                  required
+                />
+              </div>
+              <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input
+                  type="text"
+                  name="last_name"
+                  placeholder="Last Name"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Gender and Date of Birth Row -->
+            <div class="auth-row">
+              <div class="input-wrapper select-wrapper">
+                <i class="fas fa-venus-mars"></i>
+                <select name="gender" required>
+                  <option value="" disabled selected>Gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                  <option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="input-wrapper">
+                <i class="fas fa-birthday-cake"></i>
+                <input type="date" name="date_of_birth" id="dob" required />
+              </div>
+            </div>
+
+            <!-- Username and Email -->
+            <div class="input-wrapper">
+              <i class="fas fa-user-tag"></i>
+              <input
+                type="text"
+                name="username"
+                placeholder="Choose Username"
+                required
+                minlength="3"
+              />
+            </div>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required
+              />
+            </div>
+
+            <!-- Password with strength indicator -->
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                name="password"
+                id="signupPassword"
+                placeholder="Password (min 6 characters)"
+                required
+                minlength="6"
+              />
+            </div>
+            <div class="password-strength">
+              <div class="password-strength-bar" id="signupStrengthBar"></div>
+            </div>
+
+            <!-- Face Capture for Biometric Login -->
+            <div class="input-wrapper">
+                <i class="fas fa-camera"></i>
+                <button type="button" id="captureFaceBtn" class="face-capture-btn" onclick="startFaceCapture()">
+                    <i class="fas fa-camera"></i> Capture Face for Quick Login (Optional)
+                </button>
+                <input type="hidden" name="face_encoding" id="faceEncoding">
+                <div id="facePreview" style="display: none; margin-top: 10px; text-align: center;">
+                    <img id="capturedFace" src="" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #667eea;">
+                    <p style="color: #4CAF50; margin-top: 5px; font-size: 0.9em;">
+                        <i class="fas fa-check-circle"></i> Face captured successfully!
+                    </p>
+                </div>
+            </div>
+
+            <button type="submit">
+              <span>Create Account</span>
+            </button>
+          </form>
+          <div class="auth-links">
+            Already have an account?
+            <a href="#" onclick="toggleAuth('login')">Sign in here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Frame -->
+    <div id="frame">
+      <!-- Sidebar -->
+      <div id="sidepanel">
+        <div id="profile">
+          <div class="wrap">
+            <img
+              src="https://ui-avatars.com/api/?name={{ session.username if session.username else 'Guest' }}&background=667eea&color=fff&size=200"
+              alt="Profile"
+            />
+            <div class="info">
+              <div class="username">
+                {{ session.username if session.username else 'Guest' }}
+              </div>
+              <div class="status">
+                <span class="status-dot"></span>
+                Online Now
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="search">
+          <input type="text" placeholder="🔍 Search contacts..." />
+        </div>
+
+        <div id="contacts">
+          <ul>
+            <li class="contact active">
+              <div class="wrap">
+                <img
+                  src="{{ url_for('static', filename='download.png') }}"
+                  alt="Bot"
+                />
+                <div class="meta">
+                  <p class="name">AI Assistant</p>
+                  <p class="preview">Smart & Helpful 🤖</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div id="bottom-bar">
+          <button>
+            <i class="fas fa-user-plus"></i> <span>Add Contact</span>
+          </button>
+          <a href="{{ url_for('logout') }}">
+            <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content">
+        <div class="contact-profile">
+          <img
+            src="{{ url_for('static', filename='download.png') }}"
+            alt="Bot"
+          />
+          <div class="contact-info">
+            <div class="name">AI Assistant 🤖</div>
+            <div class="role">Always here to help • Online 24/7</div>
+          </div>
+        </div>
+
+        <div class="messages">
+          <ul>
+            <li class="replies">
+              <p>
+                Hello {{ session.username if session.username else 'there' }}!
+                👋 I'm your AI assistant. I remember your name and email. Feel
+                free to ask me anything!
+              </p>
+              <img
+                src="{{ url_for('static', filename='download.png') }}"
+                alt="Bot"
+              />
+            </li>
+          </ul>
+        </div>
+
+        <div class="message-input">
+          <div class="wrap">
+            <input
+              id="textInput"
+              type="text"
+              placeholder="Type your message..."
+            />
+            <button id="micButton" class="mic-button" title="Click to record">
+              <i class="fas fa-microphone"></i>
+            </button>
+            <button class="submit">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Face Capture Modal -->
+    <div id="faceCaptureModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 15px; color: #333;">
+                <i class="fas fa-camera" style="color: #667eea;"></i>
+                Face Authentication
+            </h3>
+            <video id="faceVideo" autoplay playsinline></video>
+            <p style="color: #666; margin: 10px 0; font-size: 0.9em;">
+                Position your face clearly in the frame
+            </p>
+            <div class="modal-buttons">
+                <button id="captureBtn" onclick="captureFace()">
+                    <i class="fas fa-camera"></i> Capture
+                </button>
+                <button id="cancelBtn" onclick="closeModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      function toggleAuth(target) {
+          $('#login-form, #signup-form').hide();
+          if (target === 'login') {
+              $('#login-form').fadeIn(400);
+          } else if (target === 'signup') {
+              $('#signup-form').fadeIn(400);
+          }
+      }
+
+      function scrollToBottom() {
+          var messagesEl = $(".messages")[0];
+          $(messagesEl).animate({ scrollTop: messagesEl.scrollHeight }, 500);
+      }
+
+      function showTypingIndicator() {
+          var typingHtml = `
+              <li class="replies typing-message">
+                  <div class="typing-indicator" style="display: flex;">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                  </div>
+                  <img src="{{ url_for('static', filename='download.png') }}" alt="Bot">
+              </li>
+          `;
+          $('.messages ul').append(typingHtml);
+          scrollToBottom();
+      }
+
+      function hideTypingIndicator() {
+          $('.typing-message').remove();
+      }
+
+      function newMessage() {
+          var message = $("#textInput").val().trim();
+          if (!message) return false;
+
+          // Add user message
+          var userHtml = `
+              <li class="sent">
+                  <img src="https://ui-avatars.com/api/?name={{ session.username if session.username else 'User' }}&background=667eea&color=fff&size=200" alt="User">
+                  <p>${message}</p>
+              </li>
+          `;
+          $('.messages ul').append(userHtml);
+          $('#textInput').val('');
+          scrollToBottom();
+
+          // Show typing indicator
+          showTypingIndicator();
+
+          // Get bot response
+          $.get("/get", { msg: message })
+              .done(function(data) {
+                  // Hide typing indicator
+                  hideTypingIndicator();
+
+                  // Display the text on screen with bot image
+                  var botHtml = '<li class="replies"><p>' + data.text + '</p><img src="{{ url_for('static', filename='download.png') }}" alt="Bot"></li>';
+                  $('.messages ul').append(botHtml);
+
+                  // Play the sound on the Laptop (and eventually ESP32)
+                  if (data.audio_url) {
+                      var audio = new Audio(data.audio_url + "?t=" + new Date().getTime());
+                      audio.play().catch(function(error) {
+                          console.log("Audio playback failed:", error);
+                      });
+                  }
+
+                  scrollToBottom();
+              })
+              .fail(function() {
+                  hideTypingIndicator();
+                  var errorHtml = `
+                      <li class="replies">
+                          <p style="background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);">⚠️ Connection error. Please try again.</p>
+                          <img src="{{ url_for('static', filename='download.png') }}" alt="Bot">
+                      </li>
+                  `;
+                  $('.messages ul').append(errorHtml);
+                  scrollToBottom();
+              });
+      }
+
+      $(document).ready(function() {
+          var isLoggedIn = "{{ session.username }}" !== "";
+          if (!isLoggedIn) {
+              $('#auth-overlay').css('display', 'flex');
+              $('#login-form').show();
+          }
+
+          // Set max date for date of birth (minimum age 13 years)
+          const today = new Date();
+          const maxDate = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+          $('#dob').attr('max', maxDate.toISOString().split('T')[0]);
+
+          // Password strength indicator for signup form
+          $('#signupPassword').on('input', function(e) {
+              const password = $(this).val();
+              const strengthBar = $('#signupStrengthBar');
+
+              // Remove all classes
+              strengthBar.removeClass('strength-weak strength-medium strength-strong');
+
+              if (password.length === 0) {
+                  strengthBar.css('width', '0%');
+              } else if (password.length < 6) {
+                  strengthBar.addClass('strength-weak');
+              } else if (password.length < 10) {
+                  strengthBar.addClass('strength-medium');
+              } else {
+                  strengthBar.addClass('strength-strong');
+              }
+          });
+
+          // Form validation for signup
+          $('#signupForm').on('submit', function(e) {
+              const password = $('#signupPassword').val();
+              const dob = $('#dob').val();
+
+              if (password.length < 6) {
+                  e.preventDefault();
+                  alert('Password must be at least 6 characters long!');
+                  return false;
+              }
+
+              if (dob) {
+                  const birthDate = new Date(dob);
+                  const age = today.getFullYear() - birthDate.getFullYear();
+                  const monthDiff = today.getMonth() - birthDate.getMonth();
+                  const adjustedAge = (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) ? age - 1 : age;
+
+                  if (adjustedAge < 13) {
+                      e.preventDefault();
+                      alert('You must be at least 13 years old to register!');
+                      return false;
+                  }
+              }
+              return true;
+          });
+
+          $('.submit').click(newMessage);
+          $(window).on('keydown', function(e) {
+              if (e.which === 13) {
+                  newMessage();
+                  return false;
+              }
+          });
+
+          scrollToBottom();
+
+          setTimeout(function() {
+              $('.flash-message').fadeOut(500);
+          }, 5000);
+      });
+
+      // Speech‑to‑Text (Microphone)
+      let mediaRecorder;
+      let audioChunks = [];
+      let isRecording = false;
+
+      const micButton = document.getElementById('micButton');
+      const micIcon = micButton.querySelector('i');
+
+      micButton.addEventListener('click', async () => {
+          if (!isRecording) {
+              // Start recording
+              try {
+                  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                  mediaRecorder = new MediaRecorder(stream);
+                  audioChunks = [];
+
+                  mediaRecorder.ondataavailable = event => {
+                      audioChunks.push(event.data);
+                  };
+
+                  mediaRecorder.onstop = async () => {
+                      const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                      const formData = new FormData();
+                      formData.append('audio', audioBlob, 'recording.wav');
+
+                      // Send to server
+                      try {
+                          const response = await fetch('/stt', {
+                              method: 'POST',
+                              body: formData
+                          });
+                          const data = await response.json();
+                          if (data.transcribed_text) {
+                              $('#textInput').val(data.transcribed_text);
+                              // Optional: automatically send the message
+                              // newMessage();
+                          }
+                      } catch (err) {
+                          console.error('STT error:', err);
+                          alert('Speech recognition failed.');
+                      }
+
+                      // Stop all tracks
+                      stream.getTracks().forEach(track => track.stop());
+                  };
+
+                  mediaRecorder.start();
+                  isRecording = true;
+                  micButton.classList.add('recording');
+                  micIcon.classList.remove('fa-microphone');
+                  micIcon.classList.add('fa-stop');
+              } catch (err) {
+                  console.error('Microphone access denied:', err);
+                  alert('Cannot access microphone. Please allow permission.');
+              }
+          } else {
+              // Stop recording
+              if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                  mediaRecorder.stop();
+              }
+              isRecording = false;
+              micButton.classList.remove('recording');
+              micIcon.classList.remove('fa-stop');
+              micIcon.classList.add('fa-microphone');
+          }
+      });
+
+      // Face Recognition Variables
+      let videoStream = null;
+      let faceEncoding = null;
+      let isLoginMode = false;
+
+      // Start face capture for signup
+      function startFaceCapture() {
+          isLoginMode = false;
+          document.getElementById('faceCaptureModal').classList.add('active');
+          startVideo();
+      }
+
+      // Start face capture for login
+      function startFaceLogin() {
+          isLoginMode = true;
+          document.getElementById('faceCaptureModal').classList.add('active');
+          document.getElementById('captureBtn').innerHTML = '<i class="fas fa-face-smile"></i> Login with Face';
+          startVideo();
+      }
+
+      // Start video stream
+      async function startVideo() {
+          try {
+              videoStream = await navigator.mediaDevices.getUserMedia({
+                  video: {
+                      width: 640,
+                      height: 480,
+                      facingMode: "user"
+                  }
+              });
+              const video = document.getElementById('faceVideo');
+              video.srcObject = videoStream;
+          } catch (err) {
+              console.error('Camera access denied:', err);
+              alert('Camera access denied. Please allow camera permissions.');
+              closeModal();
+          }
+      }
+
+      // Close modal and stop video
+      function closeModal() {
+          if (videoStream) {
+              videoStream.getTracks().forEach(track => track.stop());
+          }
+          document.getElementById('faceCaptureModal').classList.remove('active');
+          document.getElementById('captureBtn').innerHTML = '<i class="fas fa-camera"></i> Capture';
+      }
+
+      // Capture face and send to server
+      async function captureFace() {
+          const video = document.getElementById('faceVideo');
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          canvas.getContext('2d').drawImage(video, 0, 0);
+
+          // Convert to base64
+          const imageData = canvas.toDataURL('image/jpeg', 0.9);
+
+          // Show loading state
+          const captureBtn = document.getElementById('captureBtn');
+          const captureFaceBtn = document.getElementById('captureFaceBtn');
+          const originalText = captureBtn.innerHTML;
+          captureBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+          captureBtn.disabled = true;
+
+          try {
+              const response = await fetch('/process_face', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ image: imageData })
+              });
+
+              const data = await response.json();
+
+              if (data.success) {
+                  if (isLoginMode) {
+                      // Login mode - try to authenticate
+                      const loginResponse = await fetch('/face_login', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ encoding: data.encoding })
+                      });
+
+                      const loginData = await loginResponse.json();
+
+                      if (loginData.success) {
+                          window.location.reload(); // Refresh to enter chat
+                      } else {
+                          alert('Face not recognized. Please try again or use password login.');
+                          closeModal();
+                      }
+                  } else {
+                      // Signup mode - store encoding
+                      document.getElementById('faceEncoding').value = JSON.stringify(data.encoding);
+
+                      // Show preview
+                      document.getElementById('facePreview').style.display = 'block';
+                      document.getElementById('capturedFace').src = imageData;
+
+                      // Disable capture button after success
+                      captureFaceBtn.innerHTML = '<i class="fas fa-check-circle"></i> Face Captured';
+                      captureFaceBtn.style.background = 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)';
+                      captureFaceBtn.disabled = true;
+
+                      closeModal();
+                  }
+              } else {
+                  alert('No face detected. Please try again with better lighting.');
+              }
+          } catch (err) {
+              console.error('Face processing error:', err);
+              alert('Error processing face. Please try again.');
+          } finally {
+              captureBtn.innerHTML = originalText;
+              captureBtn.disabled = false;
+              if (!isLoginMode) {
+                  closeModal();
+              }
+          }
+      }
+    </script>
+  </body>
+</html>

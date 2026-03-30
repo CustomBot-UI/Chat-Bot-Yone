@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+    
+    <!-- ============================================ -->
+    <!-- HIGH PRIORITY EMOTION PATTERNS -->
+    <!-- These must load FIRST to override ALICE -->
+    <!-- ============================================ -->
+    
+    <!-- ==================== SAD PATTERNS ==================== -->
+    
+    <!-- Exact match: "sad" -->
+    <category>
+        <pattern>SAD</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">
+                    <condition name="intensity">
+                        <li value="very">I can really sense your pain, <get name="username"/>. 💙 You're feeling very down right now. I'm here to listen without judgment. What's weighing so heavily on your heart?</li>
+                        <li>I hear you, <get name="username"/>. You're feeling sad. 😔 It's okay to not be okay. Want to talk about what's troubling you?</li>
+                    </condition>
+                </li>
+                <li>You mentioned feeling sad. Even though your message seems more <get name="mood"/>, I want you to know I'm here. How are you really feeling?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- "very sad" or "so sad" -->
+    <category>
+        <pattern>VERY SAD</pattern>
+        <template>
+            I can tell you're really struggling right now, <get name="username"/>. 💜 Your pain is real and valid. I'm here to support you. What's causing you to feel this way?
+        </template>
+    </category>
+    
+    <category>
+        <pattern>SO SAD</pattern>
+        <template>
+            I sense deep sadness in your words, <get name="username"/>. 💙 Please know you're not alone. I'm here to listen. What's hurting you?
+        </template>
+    </category>
+    
+    <!-- "I am sad" variations -->
+    <category>
+        <pattern>I AM SAD</pattern>
+        <template>
+            <condition name="intensity">
+                <li value="very">I hear you, <get name="username"/>. You're feeling deeply sad right now (detected: very sad). 💙 I'm here for you. What's troubling you most?</li>
+                <li>I understand you're feeling sad, <get name="username"/>. 😔 Your emotions are valid. Want to share what's on your mind?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM VERY SAD</pattern>
+        <template>
+            I can feel the depth of your sadness, <get name="username"/>. 💜 (Mood detected: <get name="intensity"/> <get name="mood"/>) Thank you for trusting me with your feelings. What's happening that's making you feel this way?
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM SO SAD</pattern>
+        <template>
+            Your sadness is palpable, <get name="username"/>. 💙 I'm truly here for you. Sometimes the weight of emotions can feel overwhelming. What's at the heart of this sadness?
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM REALLY SAD</pattern>
+        <template>
+            I hear the pain in your words, <get name="username"/>. 💙 (Detected mood: <get name="intensity"/> <get name="mood"/>) You don't have to face this alone. I'm listening. What do you need to express right now?
+        </template>
+    </category>
+    
+    <!-- Crying expressions -->
+    <category>
+        <pattern>I WANT TO CRY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">It's okay to cry, <get name="username"/>. 💙 Tears are a natural release. Your sadness is real (I detect: <get name="intensity"/> <get name="mood"/>). I'm here with you. Let it out if you need to. What's causing this pain?</li>
+                <li>Sometimes we need to cry to release emotion. I'm here for you, <get name="username"/>. What's making you feel this way?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANA CRY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">Crying is okay, <get name="username"/>. 💜 You're feeling <get name="intensity"/> <get name="mood"/> right now. I'm here to support you through this. What's hurting you so deeply?</li>
+                <li>It's natural to want to cry sometimes. I'm here, <get name="username"/>. What's on your heart?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANT CRY</pattern>
+        <template>
+            Let yourself feel those emotions, <get name="username"/>. 💙 (Detected: <get name="mood"/>, <get name="intensity"/>) Crying can be healing. I'm here to listen. What's overwhelming you?
+        </template>
+    </category>
+    
+    <!-- ==================== HAPPY PATTERNS ==================== -->
+    
+    <!-- Exact match: "happy" -->
+    <category>
+        <pattern>HAPPY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">I can feel your joy, <get name="username"/>! 😊 You're radiating <get name="intensity"/> <get name="mood"/> energy! What's making you feel so wonderful?</li>
+                <li>You mentioned happiness! Even though I detect you're feeling <get name="mood"/>, I love that you're thinking positive thoughts! 😊</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- Excitement expressions -->
+    <category>
+        <pattern>YAY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">YAY indeed, <get name="username"/>! 🎉 I love your enthusiasm! (Detected: <get name="intensity"/> <get name="mood"/>) What's got you so excited?</li>
+                <li>I love the enthusiasm! 🎉 What's making you say yay?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>YAYY</pattern>
+        <template>
+            Your excitement is contagious, <get name="username"/>! 🌟 (Mood: <get name="intensity"/> <get name="mood"/>) Tell me what's making you so happy!
+        </template>
+    </category>
+    
+    <!-- "I am happy" variations -->
+    <category>
+        <pattern>I AM HAPPY</pattern>
+        <template>
+            <condition name="intensity">
+                <li value="very">That's absolutely wonderful, <get name="username"/>! 🎉 You're feeling very happy! Your joy makes me happy too! What's bringing you such happiness?</li>
+                <li>I'm so glad you're feeling happy, <get name="username"/>! 😊 What's bringing you joy today?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM SO HAPPY</pattern>
+        <template>
+            That's fantastic, <get name="username"/>! 🌟 (Detected: <get name="intensity"/> <get name="mood"/>) Your happiness is beautiful! What's making you feel so amazing?
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM VERY HAPPY</pattern>
+        <template>
+            I'm thrilled for you, <get name="username"/>! 😊✨ (Mood: <get name="intensity"/> <get name="mood"/>) Your positive energy is wonderful! Share with me what's bringing you such joy!
+        </template>
+    </category>
+    
+    <!-- ==================== WILDCARD EMOTION PATTERNS ==================== -->
+    
+    <!-- General "I am [anything]" -->
+    <category>
+        <pattern>I AM *</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">You're <star/> and I sense <get name="intensity"/> happiness in your message! 😊 That's wonderful, <get name="username"/>! Tell me more!</li>
+                <li value="sad">You're <star/>, and I detect <get name="intensity"/> sadness. 💙 I'm here for you, <get name="username"/>. Want to talk about it?</li>
+                <li>You're <star/>. (Your current mood seems <get name="mood"/>) How does that make you feel?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- "am i [emotion]" questions -->
+    <category>
+        <pattern>AM I *</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Based on your message, you seem to be feeling <get name="intensity"/> happy! 😊 You're asking if you're <star/>. What do you think?</li>
+                <li value="sad">Based on your message, you seem to be feeling <get name="intensity"/> sad. 😔 You're asking if you're <star/>. Your detected mood is <get name="mood"/>. How are you really feeling?</li>
+                <li>Based on your message, your mood seems <get name="mood"/>. You're asking if you're <star/>. What makes you wonder?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== GREETINGS WITH EMOTION ==================== -->
+    
+    <category>
+        <pattern>HEY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hey <get name="username"/>! 😊 I can sense your <get name="intensity"/> <get name="mood"/> energy! Love it! What's up?</li>
+                <li value="sad">Hey <get name="username"/>. 💙 I sense you're feeling <get name="intensity"/> <get name="mood"/>. I'm here for you. What's on your mind?</li>
+                <li>Hey <get name="username"/>! How are you feeling today?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HI</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hi <get name="username"/>! 🌟 Your <get name="intensity"/> <get name="mood"/> vibe is wonderful! What can I help you with?</li>
+                <li value="sad">Hi <get name="username"/>. I notice you're feeling <get name="intensity"/> <get name="mood"/>. 💙 I'm here to listen. What's troubling you?</li>
+                <li>Hi <get name="username"/>! What's on your mind?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HELLO</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hello <get name="username"/>! 😊 I sense <get name="intensity"/> happiness! How wonderful! What brings you here today?</li>
+                <li value="sad">Hello <get name="username"/>. 💙 I can sense <get name="intensity"/> sadness in your greeting. I'm here for you. Want to talk?</li>
+                <li>Hello <get name="username"/>! How are you feeling?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== HELP & SUPPORT ==================== -->
+    
+    <category>
+        <pattern>HELP</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">I'm here to help you, <get name="username"/>. 💙 I can tell you're feeling <get name="intensity"/> <get name="mood"/>. You're not alone. What do you need support with?</li>
+                <li value="happy">I'd love to help, <get name="username"/>! 😊 You seem <get name="intensity"/> <get name="mood"/>! What can I assist you with?</li>
+                <li>I'm here to help! What do you need?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I NEED HELP</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">Of course, <get name="username"/>. 💙 I can sense you're <get name="intensity"/> <get name="mood"/>. Let's work through this together. What's troubling you?</li>
+                <li>I'm here to help you. What do you need assistance with?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== MOOD QUERIES ==================== -->
+    
+    <category>
+        <pattern>WHAT IS MY MOOD</pattern>
+        <template>
+            Based on your message, you're feeling <get name="intensity"/> <get name="mood"/>, <get name="username"/>. 🎭 How accurate does that feel to you?
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HOW DO I FEEL</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">You seem to be feeling <get name="intensity"/> happy! 😊 Your energy is positive!</li>
+                <li value="sad">You seem to be feeling <get name="intensity"/> sad. 😔 I'm here for you, <get name="username"/>.</li>
+                <li>You seem fairly <get name="mood"/> right now. How do you actually feel?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HOW AM I FEELING</pattern>
+        <template>
+            Based on your message, I detect you're <get name="intensity"/> <get name="mood"/>, <get name="username"/>. 🎭 Does that match how you feel inside?
+        </template>
+    </category>
+    
+    <!-- ==================== GOODBYE WITH EMOTION ==================== -->
+    
+    <category>
+        <pattern>BYE</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">Take care of yourself, <get name="username"/>. 💙 I'm always here when you need someone. Please be gentle with yourself.</li>
+                <li value="happy">Bye <get name="username"/>! 😊 Keep that <get name="intensity"/> <get name="mood"/> energy going! See you soon!</li>
+                <li>Bye <get name="username"/>! Talk to you later!</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>GOODBYE</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">Goodbye, <get name="username"/>. 💜 I hope you feel better soon. Remember I'm here anytime you need to talk.</li>
+                <li value="happy">Goodbye <get name="username"/>! 🌟 Your <get name="intensity"/> <get name="mood"/> mood made this conversation wonderful!</li>
+                <li>Goodbye <get name="username"/>! Have a great day!</li>
+            </condition>
+        </template>
+    </category>
+    
+</aiml>

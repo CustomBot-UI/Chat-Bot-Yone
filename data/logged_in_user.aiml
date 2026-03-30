@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+
+    <category>
+        <pattern>HELLO</pattern>
+        <template>
+            Hello <get name="fullname"/>! How can I assist you today?
+        </template>
+    </category>
+
+    <category>
+        <pattern>HI</pattern>
+        <template>
+            Hi <get name="fullname"/>! I hope you're having a great day.
+        </template>
+    </category>
+
+    <category>
+        <pattern>HEY</pattern>
+        <template>
+            Hey <get name="fullname"/>! Ready to chat?
+        </template>
+    </category>
+
+
+    <category>
+        <pattern>WHO AM I</pattern>
+        <template>
+            You are <get name="fullname"/>!
+            Your email is <get name="email"/>
+            and you joined on <get name="join_date"/>.
+        </template>
+    </category>
+
+    <category>
+        <pattern>WHAT IS MY EMAIL</pattern>
+        <template>
+            Your email is <get name="email"/>.
+        </template>
+    </category>
+
+    <category>
+        <pattern>WHEN DID I JOIN</pattern>
+        <template>
+            You joined on <get name="join_date"/>.
+        </template>
+    </category>
+
+
+    <category>
+        <pattern>HOW ARE YOU</pattern>
+        <template>
+            I'm an AI, so I don't have feelings, but I'm happy to chat with you <get name="fullname"/>!
+        </template>
+    </category>
+
+    <category>
+        <pattern>WHAT CAN YOU DO</pattern>
+        <template>
+            I can chat with you, answer your questions, and remember your name, email, and join date.
+        </template>
+    </category>
+
+    <category>
+        <pattern>TELL ME ABOUT MY ACCOUNT</pattern>
+        <template>
+            Here's what I know about you:
+            Name: <get name="fullname"/>
+            Email: <get name="email"/>
+            Joined on: <get name="join_date"/>
+        </template>
+    </category>
+
+    <category>
+        <pattern>BYE</pattern>
+        <template>
+            Goodbye <get name="fullname"/>! Talk to you later.
+        </template>
+    </category>
+
+    <category>
+        <pattern>SEE YOU</pattern>
+        <template>
+            See you soon, <get name="fullname"/>!
+        </template>
+    </category>
+
+
+    <category>
+        <pattern>*</pattern>
+        <template>
+            I'm not sure how to respond to that yet, <get name="fullname"/>. Can you try asking differently?
+        </template>
+    </category>
+    <category>
+        <pattern>who is currently logged in</pattern>
+        <template>
+            <get name="fullname"/>.
+        </template>
+    </category>
+    <category>
+        <pattern>who is currently logged in*</pattern>
+        <template>
+            <get name="fullname"/>.
+        </template>
+    </category>
+</aiml>

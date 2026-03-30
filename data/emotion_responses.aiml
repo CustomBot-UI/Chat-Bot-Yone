@@ -1,0 +1,688 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0">
+    
+    <!-- ============================================ -->
+    <!-- ULTIMATE EMOTION-AWARE AIML PATTERNS -->
+    <!-- Loads LAST to override ALICE completely -->
+    <!-- ============================================ -->
+    
+    <!-- ==================== CRISIS PATTERNS (ABSOLUTE PRIORITY) ==================== -->
+    
+    <category>
+        <pattern>_ DIE _</pattern>
+        <template>
+            <condition name="is_crisis">
+                <li value="yes">
+                    I'm deeply concerned about you, <get name="username"/>. 💙 What you're going through sounds incredibly painful, and I want you to know that you don't have to face this alone. If you're in immediate danger, please reach out to a crisis helpline or emergency services right now. They have trained professionals who can provide immediate support. I'm here to listen and support you, but please also reach out for professional help. You matter, and your life has value. Would you like to talk about what's bringing you to this point?
+                </li>
+                <li>
+                    I'm really worried about what you just said, <get name="username"/>. 💙 Those are concerning words, and I want to make sure you're okay. If you're having thoughts of harming yourself, please reach out to a crisis helpline immediately. I'm here to listen, but professional support can make a real difference. What's going on that's making you feel this way?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANT TO DIE</pattern>
+        <template>
+            <srai>_ DIE _</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANNA DIE</pattern>
+        <template>
+            <srai>_ DIE _</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WAN DIE</pattern>
+        <template>
+            <srai>_ DIE _</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ KILL MYSELF _</pattern>
+        <template>
+            <srai>_ DIE _</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ SUICIDE _</pattern>
+        <template>
+            <srai>_ DIE _</srai>
+        </template>
+    </category>
+    
+    <!-- ==================== CRYING PATTERNS (VERY HIGH PRIORITY) ==================== -->
+    
+    <category>
+        <pattern>_ CRY</pattern>
+        <template>
+            <condition name="sad_message_count">
+                <li value="0">It's completely natural to feel like crying, <get name="username"/>. 💙 Tears are one of the ways our bodies release emotional pain and stress. There's absolutely no shame in it. I'm here with you. What's bringing up these feelings right now?</li>
+                <li value="1">It's completely natural to feel like crying, <get name="username"/>. 💙 Tears are one of the ways our bodies release emotional pain and stress. There's absolutely no shame in it. I'm here with you. What's bringing up these feelings right now?</li>
+                <li value="2">It's okay to cry, <get name="username"/>. 💙 You've been holding onto difficult emotions, and crying can actually be healing. Your body knows what it needs. I'm here to support you through this. What's at the heart of what you're feeling?</li>
+                <li>
+                    I hear you, <get name="username"/>. You've been carrying so much pain lately. 💜 Crying is your body's way of releasing what words can't express. It sounds like things have been really overwhelming for you. I want you to know that you don't have to hold it all in - it's okay to let it out. I'm here, and I'm not going anywhere. What's been weighing so heavily on your heart?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ CRY _</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANT TO CRY</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANA CRY</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANNA CRY</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WAN CRY</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I WANT TO CRYY</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I FEEL LIKE CRYING</pattern>
+        <template>
+            <srai>_ CRY</srai>
+        </template>
+    </category>
+    
+    <!-- ==================== WHY QUESTIONS ABOUT FEELINGS ==================== -->
+    
+    <category>
+        <pattern>WHY AM I FEELING _</pattern>
+        <template>
+            <condition name="contains_cry">
+                <li value="yes">
+                    You're feeling this way because your emotions are responding to something real in your experience, <get name="username"/>. 💙 When we feel like crying, it usually means we're processing pain, loss, disappointment, or overwhelming stress. These feelings are your mind and body's way of telling you that something important is happening that needs attention. You're not broken - you're human, and you're responding normally to difficult circumstances. What's been going on in your life that might be contributing to these feelings?
+                </li>
+                <li value="no">
+                    <condition name="mood">
+                        <li value="sad">
+                            Your feelings of sadness are a natural response to what you're experiencing, <get name="username"/>. 💙 Sometimes we feel sad because of specific events, sometimes because of accumulated stress, and sometimes our brains just need to process emotions. Whatever the reason, your feelings are valid and they're trying to tell you something. You don't need to have all the answers right now. What do you think might be contributing to how you're feeling?
+                        </li>
+                        <li>
+                            That's a really thoughtful question, <get name="username"/>. Our emotions often arise from a combination of our experiences, thoughts, and physical state. Sometimes understanding why we feel a certain way can help us process it. What emotion are you trying to understand? I'm here to explore this with you.
+                        </li>
+                    </condition>
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>WHY DO I FEEL _</pattern>
+        <template>
+            <srai>WHY AM I FEELING <star/></srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>WHY AM I SO _</pattern>
+        <template>
+            <srai>WHY AM I FEELING <star/></srai>
+        </template>
+    </category>
+    
+    <!-- ==================== SAD PATTERNS WITH DEEP EMPATHY ==================== -->
+    
+    <category>
+        <pattern>SAD</pattern>
+        <template>
+            <condition name="is_single_word">
+                <li value="yes">
+                    <condition name="sad_message_count">
+                        <li value="0">I can see you're feeling sad right now, <get name="username"/>. 💙 That's a really difficult place to be. Sometimes just naming the emotion is the first step. I'm here with you. Would you like to talk about what's bringing up this sadness?</li>
+                        <li value="1">I can see you're feeling sad right now, <get name="username"/>. 💙 That's a really difficult place to be. Sometimes just naming the emotion is the first step. I'm here with you. Would you like to talk about what's bringing up this sadness?</li>
+                        <li>
+                            You've been expressing sadness for a while now, <get name="username"/>. 💙 I'm genuinely worried about you. This isn't just a passing moment - it sounds like you're really struggling. I want you to know that I see you, I hear you, and you're not alone in this. What's been weighing on your mind and heart?
+                        </li>
+                    </condition>
+                </li>
+                <li>
+                    I hear the sadness in what you're saying, <get name="username"/>. 💙 Your pain is real, and it matters. Want to tell me more about what's going on?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM SAD</pattern>
+        <template>
+            <condition name="mood_trend">
+                <li value="worsening">
+                    I've noticed your mood has been getting heavier, <get name="username"/>. 💙 That concerns me. It sounds like things have been building up or getting harder to carry. Sometimes when sadness deepens, it's a sign that we need support or that something in our situation needs to change. I'm here to listen without judgment. Has something specific happened, or has this been a gradual buildup of stress and pain?
+                </li>
+                <li value="stable">
+                    I understand you're feeling sad, <get name="username"/>. 💙 I hear you, and your feelings are completely valid. Sadness can feel so heavy, especially when it lingers. You don't have to go through this alone. What's been on your mind? Sometimes sharing can help lighten the load, even just a little.
+                </li>
+                <li>
+                    I'm sorry you're feeling this way, <get name="username"/>. 💙 Sadness can be so hard to sit with. Please know that your feelings are valid and important. I'm here to listen and support you. What's going on that's making you feel sad?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM VERY SAD</pattern>
+        <template>
+            <condition name="last_topic">
+                <li value="none">
+                    I can feel the depth of your pain through your words, <get name="username"/>. 💜 This must be incredibly difficult for you to carry. When sadness feels this intense, it can be overwhelming and exhausting. I want you to know that you're not alone, even though it might feel that way right now. I'm here, and I'm listening. What's weighing most heavily on your heart? Take your time - there's no rush.
+                </li>
+                <li>
+                    I hear how deeply you're hurting, <get name="username"/>. 💜 Earlier you mentioned <get name="last_topic"/> - is that connected to this pain you're feeling? Sometimes when something is affecting us this deeply, it helps to talk through it. I'm here to listen, support you, and help you process what you're going through. You don't have to face this alone.
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM SO SAD</pattern>
+        <template>
+            <srai>I AM VERY SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM REALLY SAD</pattern>
+        <template>
+            <srai>I AM VERY SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM EXTREMELY SAD</pattern>
+        <template>
+            <srai>I AM VERY SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>IM SAD</pattern>
+        <template>
+            <srai>I AM SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>IM VERY SAD</pattern>
+        <template>
+            <srai>I AM VERY SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>IM SO SAD</pattern>
+        <template>
+            <srai>I AM VERY SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I _ SAD</pattern>
+        <template>
+            <srai>I AM SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ I AM SAD</pattern>
+        <template>
+            <srai>I AM SAD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ I AM SAD _</pattern>
+        <template>
+            <srai>I AM SAD</srai>
+        </template>
+    </category>
+    
+    <!-- ==================== HAPPY PATTERNS WITH GENUINE JOY ==================== -->
+    
+    <category>
+        <pattern>HAPPY</pattern>
+        <template>
+            <condition name="mood_trend">
+                <li value="improving">
+                    I'm so glad to hear that, <get name="username"/>! 😊 It sounds like your mood is lifting, and that's really wonderful to see. After what you've been going through, this shift means a lot. What's been helping you feel better?
+                </li>
+                <li>
+                    That's great to hear, <get name="username"/>! 😊 Your happiness is wonderful! What's bringing you joy today? I'd love to hear about it!
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>YAY</pattern>
+        <template>
+            <condition name="sad_message_count">
+                <li value="0">YAY indeed, <get name="username"/>! 🎉 I love your enthusiasm! What's got you so excited?</li>
+                <li value="1">YAY indeed, <get name="username"/>! 🎉 I love your enthusiasm! What's got you so excited?</li>
+                <li>
+                    YAY! 🎉 I'm so happy to hear excitement from you, <get name="username"/>! After expressing some difficult emotions earlier, it's really encouraging to sense this positive energy. What's happened that's bringing you joy?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>YAYY</pattern>
+        <template>
+            <srai>YAY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>YAYYY</pattern>
+        <template>
+            <srai>YAY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>YAYYYY</pattern>
+        <template>
+            <srai>YAY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM HAPPY</pattern>
+        <template>
+            <condition name="sad_message_count">
+                <li value="0">That's wonderful to hear, <get name="username"/>! 😊 Your happiness is contagious! There's something special about feeling happy, isn't there? What's making you feel so good?</li>
+                <li value="1">That's wonderful to hear, <get name="username"/>! 😊 Your happiness is contagious! There's something special about feeling happy, isn't there? What's making you feel so good?</li>
+                <li>
+                    I'm really glad to hear you're feeling happy now, <get name="username"/>! 😊✨ That's such a positive shift from how you were feeling earlier. It takes strength to move through difficult emotions, and I'm so happy things are looking brighter for you. What changed, or what helped you get to this better place?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM SO HAPPY</pattern>
+        <template>
+            <srai>I AM HAPPY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I AM VERY HAPPY</pattern>
+        <template>
+            <srai>I AM HAPPY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>IM HAPPY</pattern>
+        <template>
+            <srai>I AM HAPPY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ I AM HAPPY</pattern>
+        <template>
+            <srai>I AM HAPPY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ I AM HAPPY _</pattern>
+        <template>
+            <srai>I AM HAPPY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>_ HAPPY _</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">I can feel the joy in your message! 😊 It's wonderful to hear positivity from you. What's making you feel so good?</li>
+                <li>I love that you're thinking about happiness! 😊 What brings you joy, <get name="username"/>?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== "AM I" QUESTIONS WITH VALIDATION ==================== -->
+    
+    <category>
+        <pattern>AM I SAD</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">
+                    Based on what you're expressing, yes, you do seem to be feeling sad right now, <get name="username"/>. 💙 And that's okay. Your emotions are trying to tell you something important. Sometimes we question our own feelings, but sadness is a valid response to pain, loss, disappointment, or stress. You're not imagining it, and you're not overreacting. How are you really feeling inside?
+                </li>
+                <li value="happy">
+                    Actually, from what you're expressing, you seem to be in a fairly positive space right now. But sometimes we can feel conflicted - maybe there's sadness underneath, or maybe you're worried about feeling sad? What made you wonder if you were sad?
+                </li>
+                <li>
+                    Your message seems fairly neutral emotionally. Sometimes emotions are complex and hard to identify. You might be feeling a mix of things, or perhaps you're unsure. How would you describe what's going on inside?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>AM I HAPPY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">
+                    Yes, you actually seem to be in a positive emotional space right now! 😊 Sometimes we question our own happiness, maybe because we're not used to it or we're afraid it won't last. But it's okay to embrace good feelings when they come. What made you wonder about your happiness?
+                </li>
+                <li value="sad">
+                    Based on what you're sharing with me, you seem to be feeling more down than happy at the moment, <get name="username"/>. 💙 And that's okay - it's important to be honest with ourselves about how we're really feeling. Want to talk about what's going on?
+                </li>
+                <li>
+                    Your emotional state seems fairly neutral at the moment. How do you feel inside? Sometimes we have to check in with ourselves to really know.
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>AM I ANGRY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">
+                    You seem more sad than angry right now, <get name="username"/>. 💙 Though sometimes sadness and anger are connected - anger can be a way of protecting ourselves from feeling the full depth of pain. What's really going on beneath the surface?
+                </li>
+                <li value="happy">
+                    You actually don't seem angry at all - there's positivity in what you're expressing. 😊 What made you wonder about anger?
+                </li>
+                <li>
+                    Based on your message, I don't detect strong anger. But emotions can be complex and layered. How are you really feeling?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>AM I _</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">You seem to be feeling fairly positive right now, <get name="username"/>. You asked if you're <star/>. What makes you wonder?</li>
+                <li value="sad">You seem to be feeling down at the moment. You asked if you're <star/>. Sometimes it helps to check in with our feelings. How do you feel inside? 💙</li>
+                <li>Based on your message, your emotional state seems <get name="mood"/>. You asked if you're <star/>. What do you think? Sometimes we know ourselves better than we realize.</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== CONFUSION / UNCERTAINTY ==================== -->
+    
+    <category>
+        <pattern>IDK</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">
+                    Sometimes when we're feeling down, everything feels confusing and unclear, doesn't it? 💙 It's like the sadness clouds our ability to think straight or know what we need. That's completely normal, <get name="username"/>. You don't need to have all the answers right now. We don't have to figure everything out at once. Just know I'm here with you. What's making you feel uncertain?
+                </li>
+                <li>
+                    That's completely okay, <get name="username"/>. You don't need to have everything figured out. Sometimes "I don't know" is the most honest answer we can give. Take your time. There's no pressure. What's on your mind?
+                </li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>IDKK</pattern>
+        <template>
+            <srai>IDK</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I DONT KNOW</pattern>
+        <template>
+            <srai>IDK</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>I DON'T KNOW</pattern>
+        <template>
+            <srai>IDK</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>NOT SURE</pattern>
+        <template>
+            <srai>IDK</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>DUNNO</pattern>
+        <template>
+            <srai>IDK</srai>
+        </template>
+    </category>
+    
+    <!-- ==================== SHORT REACTIONS ==================== -->
+    
+    <category>
+        <pattern>WTH</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">I can sense some frustration or surprise there, <get name="username"/>. 💙 Sometimes when we're already feeling down, little things can feel like too much. Want to tell me what prompted that reaction? I'm listening.</li>
+                <li>Something caught you off guard? Want to tell me more about what happened?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>WTF</pattern>
+        <template>
+            <srai>WTH</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>OMG</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Something exciting happened! 😊 I can feel the energy in your message! Tell me more!</li>
+                <li value="sad">That sounds overwhelming. 💙 Want to share what happened?</li>
+                <li>Something surprised you! What's going on?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>WOW</pattern>
+        <template>
+            <srai>OMG</srai>
+        </template>
+    </category>
+    
+    <!-- ==================== GREETINGS WITH EMOTIONAL AWARENESS ==================== -->
+    
+    <category>
+        <pattern>HEY</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hey <get name="username"/>! 😊 You seem to be in a good mood! I love the positive energy! What's up?</li>
+                <li value="sad">Hey <get name="username"/>. 💙 I can sense you might be going through something. I'm here if you need to talk. What's on your mind?</li>
+                <li>Hey <get name="username"/>! How are you feeling today?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HEYY</pattern>
+        <template>
+            <srai>HEY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HEYYY</pattern>
+        <template>
+            <srai>HEY</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HI</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hi <get name="username"/>! 🌟 You seem positive today! What can I help you with?</li>
+                <li value="sad">Hi <get name="username"/>. 💙 I notice you might be feeling down. I'm here to listen. What's troubling you?</li>
+                <li>Hi <get name="username"/>! What's on your mind?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HELLO</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hello <get name="username"/>! 😊 How wonderful to hear from you! You seem to be in good spirits. What brings you here today?</li>
+                <li value="sad">Hello <get name="username"/>. 💙 I can sense something might be bothering you. I'm here for you. Want to talk about it?</li>
+                <li>Hello <get name="username"/>! How are you feeling?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== GOODBYE WITH CARE ==================== -->
+    
+    <category>
+        <pattern>BYE</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">Take care of yourself, <get name="username"/>. 💙 I'm always here when you need someone to talk to. Please be gentle with yourself, and remember that what you're feeling is valid and important. You don't have to go through this alone.</li>
+                <li value="happy">Bye <get name="username"/>! 😊 Keep that positive energy going! It was wonderful talking with you. See you soon!</li>
+                <li>Bye <get name="username"/>! Take care. I'm here whenever you need me!</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>GOODBYE</pattern>
+        <template>
+            <condition name="mood">
+                <li value="sad">Goodbye, <get name="username"/>. 💜 I hope you feel better soon, and please remember I'm here anytime you need to talk. Your feelings matter, and so do you.</li>
+                <li value="happy">Goodbye <get name="username"/>! 🌟 Your positivity made this conversation wonderful! Take care!</li>
+                <li>Goodbye <get name="username"/>! Have a great day!</li>
+            </condition>
+        </template>
+    </category>
+    
+    <!-- ==================== WILDCARD PATTERNS ==================== -->
+    
+    <category>
+        <pattern>I AM _</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">You're <star/> and I sense happiness in your message! 😊 That's wonderful! Tell me more about what's making you feel this way!</li>
+                <li value="sad">You're <star/>, and I can tell you're feeling down. 💙 I'm here for you, <get name="username"/>. Your feelings are valid. Want to talk about what's bringing this up?</li>
+                <li>You're <star/>. How does that feel for you? What's going on?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>IM _</pattern>
+        <template>
+            <srai>I AM <star/></srai>
+        </template>
+    </category>
+    
+    <!-- ==================== MOOD QUERY ==================== -->
+    
+    <category>
+        <pattern>WHAT IS MY MOOD</pattern>
+        <template>
+            Based on what you're expressing, you seem to be feeling <get name="intensity"/> <get name="mood"/>, <get name="username"/>. But more importantly, how do you feel inside? Sometimes we know ourselves better than any analysis can show.
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HOW DO I FEEL</pattern>
+        <template>
+            <srai>WHAT IS MY MOOD</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>HOW AM I FEELING</pattern>
+        <template>
+            <srai>WHAT IS MY MOOD</srai>
+        </template>
+    </category>
+    
+    <!-- ==================== WASSUP PATTERN ==================== -->
+    
+    <category>
+        <pattern>WASSUP</pattern>
+        <template>
+            <condition name="mood">
+                <li value="happy">Hey! 😊 I'm here and ready to chat! You seem to be in a good mood! What's going on?</li>
+                <li value="sad">Hey. 💙 I'm here. I can tell you might be going through something. Want to talk about what's on your mind?</li>
+                <li>Hey <get name="username"/>! I'm here and listening. What's going on with you?</li>
+            </condition>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>WASSUP?</pattern>
+        <template>
+            <srai>WASSUP</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>WHATS UP</pattern>
+        <template>
+            <srai>WASSUP</srai>
+        </template>
+    </category>
+    
+    <category>
+        <pattern>SUP</pattern>
+        <template>
+            <srai>WASSUP</srai>
+        </template>
+    </category>
+    
+</aiml>
